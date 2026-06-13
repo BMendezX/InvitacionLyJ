@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#C9A96E" />
+  <title>Invitación de Boda</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <main class="app">
+    <!-- Fase 1: intro de 5 segundos con corazón palpitando. -->
+    <section class="intro" id="intro" aria-label="Introducción de invitación">
+      <div class="intro__center">
+        <div class="intro__mark" aria-hidden="true">
+          <svg class="intro__burst" id="introBurst" viewBox="0 0 120 120">
+            <circle class="intro__burst-ring intro__burst-ring--outer" cx="60" cy="38" r="9" fill="none" stroke="rgba(255,255,255,0.70)" stroke-width="1.4"/>
+            <circle class="intro__burst-ring intro__burst-ring--inner" cx="60" cy="38" r="4.5" fill="rgba(255,255,255,0.78)" opacity="0.8"/>
+          </svg>
+          <svg class="intro__heart" id="introHeart" viewBox="0 0 120 120" role="img" aria-label="Corazón decorativo">
+            <path fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M60 102 24 65.4c-9.8-10-9.8-26.1 0-36.1 9.3-9.5 24.4-9.6 34 0L60 30l2-2.7c9.6-9.7 24.7-9.7 34.1-.1 9.8 10 9.8 26.1 0 36.1L60 102Z"/>
+          </svg>
+        </div>
+        <p class="intro__hint" id="introHint">Preparando su invitación...</p>
+      </div>
+    </section>
+
+    <!-- Fase 2: overlay oscuro y tarjeta modal con el contenido de la boda. -->
+    <section class="invite-layer" id="inviteLayer" aria-hidden="true">
+      <div class="invite-overlay" id="inviteOverlay"></div>
+      <div class="invite-modal" aria-label="Invitación de boda">
+        <article class="invite-card" id="inviteCard">
+          <!-- Ornamento superior: línea floral/lineal en SVG inline. -->
+          <svg class="ornament" viewBox="0 0 420 84" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 42h72" stroke-width="2.2"/>
+              <path d="M324 42h72" stroke-width="2.2"/>
+              <path d="M96 42c14 0 24-9 24-20" stroke-width="1.6"/>
+              <path d="M324 42c-14 0-24-9-24-20" stroke-width="1.6"/>
+              <path d="M210 18c9 12 15 24 15 34 0 10-6 17-15 17s-15-7-15-17c0-10 6-22 15-34Z" stroke-width="1.8"/>
+              <path d="M210 26c-7 7-14 10-22 10m22 0c7 0 14 3 22 10" stroke-width="1.4"/>
+              <circle cx="176" cy="34" r="4.2" fill="currentColor" stroke="none"/>
+              <circle cx="244" cy="34" r="4.2" fill="currentColor" stroke="none"/>
+              <path d="M172 56c10-4 18-11 22-21M248 56c-10-4-18-11-22-21" stroke-width="1.4"/>
+            </g>
+          </svg>
+
+          <h1 class="invite-names reveal">Linda &amp; Junior</h1>
+
+          <!-- Separador decorativo central con línea y corazón. -->
+          <svg class="divider" viewBox="0 0 260 32" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 16h92" stroke-width="1.8"/>
+              <path d="M158 16h92" stroke-width="1.8"/>
+              <path d="M130 6c7 7 11 12 11 18 0 5-4 8-11 8s-11-3-11-8c0-6 4-11 11-18Z" stroke-width="1.8"/>
+              <path d="M130 12c-4 4-8 6-12 6m12 0c4 0 8 2 12 6" stroke-width="1.2"/>
+            </g>
+          </svg>
+
+          <div class="countdown-card reveal" aria-live="polite">
+            <p class="countdown__label">Falta para nuestra boda</p>
+            <div class="countdown__grid" id="countdownGrid">
+              <div class="countdown__item">
+                <span class="countdown__value" id="days">00</span>
+                <span class="countdown__unit">Días</span>
+              </div>
+              <div class="countdown__item">
+                <span class="countdown__value" id="hours">00</span>
+                <span class="countdown__unit">Horas</span>
+              </div>
+              <div class="countdown__item">
+                <span class="countdown__value" id="minutes">00</span>
+                <span class="countdown__unit">Min</span>
+              </div>
+              <div class="countdown__item">
+                <span class="countdown__value" id="seconds">00</span>
+                <span class="countdown__unit">Seg</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="date-block reveal">
+            <p class="date-block__day">Sábado 18 · Octubre 2026</p>
+            <p class="date-block__detail">18:00 h · Hacienda El Mirador</p>
+          </div>
+
+          <p class="meta reveal">Calle Principal 123, Ciudad</p>
+
+          <a class="cta reveal" id="routeButton" href="#" target="_blank" rel="noopener">Cómo llegar</a>
+
+          <p class="footer-note">Días llenos de amor, familia y celebración</p>
+
+          <!-- Ornamento inferior espejado para equilibrar la tarjeta. -->
+          <svg class="ornament" viewBox="0 0 420 84" aria-hidden="true" style="transform: scaleY(-1);">
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 42h72" stroke-width="2.2"/>
+              <path d="M324 42h72" stroke-width="2.2"/>
+              <path d="M96 42c14 0 24-9 24-20" stroke-width="1.6"/>
+              <path d="M324 42c-14 0-24-9-24-20" stroke-width="1.6"/>
+              <path d="M210 18c9 12 15 24 15 34 0 10-6 17-15 17s-15-7-15-17c0-10 6-22 15-34Z" stroke-width="1.8"/>
+              <path d="M210 26c-7 7-14 10-22 10m22 0c7 0 14 3 22 10" stroke-width="1.4"/>
+              <circle cx="176" cy="34" r="4.2" fill="currentColor" stroke="none"/>
+              <circle cx="244" cy="34" r="4.2" fill="currentColor" stroke="none"/>
+              <path d="M172 56c10-4 18-11 22-21M248 56c-10-4-18-11-22-21" stroke-width="1.4"/>
+            </g>
+          </svg>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- GSAP local desde la carpeta .agents del proyecto. -->
+  <script src="../.agents/skills/gsap-core/index.js"></script>
+  <script src="../.agents/skills/gsap-timeline/index.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
